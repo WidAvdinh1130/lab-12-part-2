@@ -49,6 +49,15 @@ public class Item implements Serializable{
 		public void addHP(int healing){
 			Game.print("how the hell did you see this");
 		}
+		public int getHeal() {
+        	return 0;
+    	}
+		public void eat() {
+			Game.print("what");
+		}
+		public void setHealth(int h) {
+		Game.print("you screwed up to set the health of something");
+		}
 		public boolean getOpenable(){
     		return false;
     	}

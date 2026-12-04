@@ -2,22 +2,22 @@ Fever Dream
 The world is spinning around you, the sky flashing like the world is breaking down
 Buildings warp and distort, entites' body structures keep changing
 a seering headache washes over you.
-To the east is a door that leads to the DreamScape
-Above you is a swirling red wormhole that you can climb the tallest building for
+To the east is a portal that leads to the DreamScape.
+Above you is a swirling red wormhole that you can climb the tallest building for.
+Below you is a portal locked
 #
 DreamScape
 Inside the Dream Scape you see many different portals to other people's dreams playing out.
 Some dreams start appearing while others close, signaling the end of REM sleep.
 Maybe you could go somewhere, in order to get out of your dreams
-Going west means going back to your fever dream portal
-Going up seems to be a locked portal, perhaps to a normal dream
-Heading North you see a portal of your friend camping
+Going west means going back to your fever dream portal.
+Heading North you see a portal of your friend camping but it's locked
 #
 Friend's Dream
 Heading into your Friend's dream you meet with them, camping out in the dark around a fire
 Their favorite animals are ant eaters because of how funny they look and, myths about how they eat nightmares
 Going South would be heading back to the Dream Scape
-There is a hole
+There is a hole too small to fit into
 #
 Nightmare
 Scaling the buildings with the seering headache, you jumped into the wormhole
@@ -25,19 +25,17 @@ There you see a giant cockroach that constantly summons smaller cochroaches that
 On it's neck is a key
 Going down you can go back to your trippy fever dream
 #
-Baku Place
-Inside the log, you head in deeper and deeper until you land in a giant dark cave
-You take out your flashlight and look around to see anteaters of many kind, hunting for bugs
+Anteater's Paradise
+going down the hole, you head in deeper and deeper until you land in a giant dark cave
+You look around to see anteaters of many kind, hunting for bugs.
 Some decide to lick you
 going up takes you back to your friend's campsite
-
 #
-Normal Dream
+Your dream
 You enter what looks to be the same city as the fever dream, but not distorted
 The sky now being a calm white blue
 Your headache is no longer beating your forehead in this dimension
 You feel like you could do anything, no longer restricted to any mental limitations
-You can exit the dream now or continue to explore
+You can "wake up" the dream now or continue to explore
 Above this area is back to the fever dream.
-
 #

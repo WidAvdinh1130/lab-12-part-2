@@ -13,7 +13,7 @@ public class Baku extends Item{
 		damage = d;
 	}
     public int attack() {
-        int attack_pen = (int)(Math.random() * 5);
+        int attack_pen = (int)(Math.random() * 26);
         int attack_dmg = damage - attack_pen;
         if(attack_dmg < 0){
             attack_dmg = 0;
@@ -39,5 +39,8 @@ public class Baku extends Item{
     }
     public void addHP(int healing) {
         health += healing;
+    }
+    public void setHealth(int h) {
+        health = h;
     }
 }

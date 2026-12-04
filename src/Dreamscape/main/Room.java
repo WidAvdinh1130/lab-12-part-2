@@ -3,7 +3,10 @@ package Dreamscape.main;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.Scanner;
+
+import Dreamscape.NPCs.NPC;
+import Dreamscape.NPCs.Friend;
 
 
 // make room objects
@@ -11,6 +14,7 @@ public class Room implements Serializable{
 	private String name;
 	private Room[] roomstogo;
 	private HashMap<String,Item> roomInventory = new HashMap<>();
+	private HashMap<String,NPC> roomPop = new HashMap<>();
 	private Boolean isLocked;
 	
 	//constructor
@@ -63,6 +67,31 @@ public class Room implements Serializable{
 	public void setDescription(String name, String description) {
 		Game.house.put(name, description);
 	}
+	public HashMap<String, NPC> getRoomPop() {
+		return roomPop;
+	}
+
+	public void putRoomPop(String n, NPC p) {
+		roomPop.put(n, p);
+	}
+
+	public void revive(Item a) {
+		if (a.getName().equals("Anteater")) {
+			if (a.getHealth() > 0) {
+				Game.print(a.getName() + " is already alive, no need healing\n");
+			}
+			else if (getName().equals("Anteater's Paradise")) {
+				a.setHealth(100);
+				Game.print("You revived your anteater\n");
+			}
+			else {
+				Game.print("You must be at it's home to revive your anteater\n");
+			}
+		}
+		else {
+			Game.print("You can't revive that\n");
+		}
+	}
 
 	public String toString() {
 		String s = "";
@@ -80,6 +109,30 @@ public class Room implements Serializable{
 				}
 			}
 			s += "\nhere\n";
+		}
+		if (roomPop.size() == 0 && name.equals("Friend's Dream")) {
+			String friendName = "";
+			boolean nameConfirmed = false;
+			while (nameConfirmed == false){
+				Game.print("Your Friend is here, what is their name?: ");
+				Scanner input = new Scanner(System.in);
+				friendName = input.nextLine();
+				Game.print("Are you sure " + friendName + " is your Friend's name? (y/n)");
+				String confirmation = input.nextLine();
+				if (confirmation.equals("y")) {
+					nameConfirmed = true;
+				}
+			}
+			putRoomPop(friendName, new Friend(friendName));
+		}
+		if(roomPop.size() != 0) {
+			s += "\n\n";
+			Iterator<String> it = roomPop.keySet().iterator();
+			while(it.hasNext()) {
+				String a = it.next();
+				s += "\n" + a;
+			}
+			s += "\nare also here\n";
 		}
 		return s;
 	}

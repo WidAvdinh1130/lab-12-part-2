@@ -6,6 +6,7 @@ import Dreamscape.Special.Storage;
 import Dreamscape.NPCs.NPC;
 import Dreamscape.Special.Baku;
 import Dreamscape.NPCs.Friend;
+import Dreamscape.NPCs.Giant_Cockroach;
 
 import java.util.HashMap;
 
@@ -13,8 +14,8 @@ public class World {
 	public static HashMap<String,Room> houseData = new HashMap<>();
 	public static Room buildWorld() {
 
-		Room feverDream = new Room("Fever Dream", false);
 		Room dreamScape = new Room("DreamScape", false);
+		Room feverDream = new Room("Fever Dream", false);
 		Room friendDream = new Room("Friend's Dream", true);
 		Room nightmare = new Room("Nightmare", false);
 		Room bakuPlace = new Room("Anteater's Paradise", true);
@@ -27,7 +28,7 @@ public class World {
 		Item car = new Item("upside-down car", false);
 		Item zenith = new Item("Zenith", false);
 		Item Fischbach = new Item("Mr. Fischbach", false);
-		Item egg = new Consumables("Egg", true, 0);
+		Item egg = new Consumables("Egg", true, 1);
 		Item bad_memory = new Consumables("Bad Memory", true, 25);
 		Item F_heal = new Consumables("Full Heal potion", true, 100);
 		Item stars = new Item("Star", false);
@@ -43,7 +44,7 @@ public class World {
 		Item fire = new Item("Fire", false);
 		Item frozen_ant = new Consumables("Frozen Ants", true, 30);
 		Item mega_nut = new Consumables("Mega nut", true, 50);
-		Item baby_anteater = new Baku("Baby Anteater", true, 100, 25);
+		Item anteater = new Baku("Anteater", true, 100, 25);
 		Item jukebox = new Item("Jukebox", true);
 		Item dream_minecraft = new Item("Dream from Minecraft", false);
 		Item condensed_nightmare = new Consumables("Condensed Nightmare", true, 90);
@@ -59,7 +60,7 @@ public class World {
 
 		HashMap<String, Item> BP_map = new HashMap<>();
 		BP_map.put(marshmellow.getName(),marshmellow);
-		BP_map.put(cracker.getName(), marshmellow);
+		BP_map.put(cracker.getName(), cracker);
 		BP_map.put(chocolate.getName(), chocolate);
 
 		HashMap<String, Item> F_map = new HashMap<>();
@@ -69,6 +70,9 @@ public class World {
 		Item nightmare_chest = new Storage("Chest", false, NM_map);
 		Item backpack = new Storage("Backpack", false, BP_map);
 		Item dream_fridge = new Storage("Dream Fridge", false, F_map);
+
+
+		nightmare.putRoomPop("roach", new Giant_Cockroach("roach"));
 
 		feverDream.addItem(giga_ant);
 		feverDream.addItem(friend_key);
@@ -86,7 +90,7 @@ public class World {
 		friendDream.addItem(fire);
 		bakuPlace.addItem(frozen_ant);
 		bakuPlace.addItem(mega_nut);
-		bakuPlace.addItem(baby_anteater);
+		bakuPlace.addItem(anteater);
 		bakuPlace.addItem(jukebox);
 		bakuPlace.addItem(dream_minecraft);
 
@@ -95,13 +99,10 @@ public class World {
 		bakuPlace.addItem(dream_fridge);
 		friendDream.addItem(backpack);
 
-		NPC pootisbird = new Friend("megaknight");
-		kitchen.putRoomPop(pootisbird.getName(), pootisbird);
-
 		feverDream.addExit(dreamScape, 0);
-		dreamScape.addExit(feverDream, 1);
 		feverDream.addExit(nightmare, 4);
 		nightmare.addExit(feverDream, 5);
+		dreamScape.addExit(feverDream, 1);
 		feverDream.addExit(normalDream,5);
 		normalDream.addExit(feverDream,4);
 		dreamScape.addExit(friendDream, 2);

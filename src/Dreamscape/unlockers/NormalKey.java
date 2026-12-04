@@ -20,6 +20,7 @@ public class NormalKey extends Item{
 				Game.getLocation().getExit(5).setLocked(false);
 				usedNormalKey = true;
 				Game.print("You opened up your normal dreams");
+				Game.getLocation().setDescription("Fever Dream", "The world is no longer spinning around you, the sky stabalizing color to a cyan blue. Buildings are staying in one place, entites'forms are stabalizing. To the east is a portal that leads to the DreamScape. The nightmare portal is still there. Below you is a portal to a more stable dream");
 			}
 		}
         else
