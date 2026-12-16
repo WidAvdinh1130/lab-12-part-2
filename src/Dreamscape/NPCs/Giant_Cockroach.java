@@ -49,7 +49,13 @@ public class Giant_Cockroach extends NPC {
         boolean defend = false;
         say("giant cockroach is preparing a normal attack\n");
 		String[] responses = { "1. Attack", "2. Defend", "3. Heal\n" };
-		int option = getResponse(responses);
+        int option = 0;
+        try {
+		    option = getResponse(responses);
+        }
+        catch (Exception e) {
+            option = 0;
+        }
 		switch (option) {
             case 1:
                 say("You attack the cockroach with your anteater\n");
@@ -69,8 +75,14 @@ public class Giant_Cockroach extends NPC {
                         say(i + ": " + c.getName() + " heals " + c.getHeal() + " health\n");
                     }
                     say("which one do you want your animal to eat");
-		            int choice = Game.getChoices(Game.getInventory());
-                    if (choice < 0 || choice >= Game.getInventory().size()) {
+                    int choice = 0;
+                    try {
+		                choice = Game.getChoices(Game.getInventory());
+                    }
+                    catch (Exception e) {
+                        choice = 0;
+                    }
+                    if (choice <= 0 || choice >= Game.getInventory().size()) {
                         System.out.println("Invalid choice!");
                     }
                     else if(Game.getInventory().get(choice).getHeal() > 0){
@@ -96,7 +108,13 @@ public class Giant_Cockroach extends NPC {
         boolean defend = false;
         say("giant cockroach is preparing a massive attack\n");
 		String[] responses = { "1. Attack", "2. Defend", "3. Heal\n" };
-		int option = getResponse(responses);
+		int option = 0;
+        try {
+		    option = getResponse(responses);
+        }
+        catch (Exception e) {
+            option = 0;
+        }
 		switch (option) {
             case 1:
                 say("You attack the cockroach with your anteater\n");
@@ -148,5 +166,10 @@ public class Giant_Cockroach extends NPC {
     public void lose() {
         say("Your anteater has fainted, bring it back home to revive it\n");
     }
+    @Override
+    public void talk() {
+		Game.print("You can't reason witht he roach");
+    }
+
 
 }

@@ -55,7 +55,13 @@ public class Friend extends NPC {
 	public void talk0() {
 		say(getName() + ":" + "Sup man how you doing?");
 		String[] responses = { "1. What are you doing?", "2. what do you have", "3. Did you know that you are in a dream?\n" };
-		int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
 		switch (option) {
             case 1:
                 say("I am just camping, making some smores\n");
@@ -78,7 +84,13 @@ public class Friend extends NPC {
     public void talk1() {
 		say(getName() + ":" + "No, make one yourself?");
 		String[] responses = { "1. Why not", "2. How to make a smore", "3. Where are the smore recipes to make it myself", "4. can we go back to our first conversation, please\n" };
-		int option = getResponse(responses);
+		int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
 		switch (option) {
             case 1:
                 say("It's mine okay, I worked so hard for this one so I deserved it\n");
@@ -105,7 +117,13 @@ public class Friend extends NPC {
     public void talk2() {
         say(getName() + ":" + "Uhh, why do you want a shovel\n");
         String[] responses = { "1. It's to kill the giant cockroach in my dream", "2. it is to dig up that hole","3. Can we go back to our first conversation, please" };
-        int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
         switch (option) {
             case 1:
                 say("Dude, you can't kill a dream, or nightmare with a shovel, you need special anteaters, you just gotta find them\n");
@@ -136,7 +154,13 @@ public class Friend extends NPC {
     public void talk21() {
         say(getName() + ":" + "Dude, you can't kill a dream, or nightmare with a shovel, you need special anteaters, you just gotta find them\n");
         String[] responses = { "1. Then where is this special anteater?", "2. Can we go back to our first conversation, please" };
-        int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
         switch (option) {
             case 1:
                 say("normally they are on the surface, but the ones in dreams are underground, you gotta dig for them\n");
@@ -155,7 +179,13 @@ public class Friend extends NPC {
     public void talk211() {
         say(getName() + ":" + "You might have to dig to find these ant eaters\n");
         String[] responses = { "1. Can I borrow your shovel to find one?", "2. Can we go back to our first conversation, please" };
-        int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
         switch (option) {
             case 1:
                 if(Game.getPersonalItem("Shovel") != null) {
@@ -182,7 +212,13 @@ public class Friend extends NPC {
     public void talk3() {
         say(getName() + ":" + "Are you real or fake?\n");
         String[] responses = { "1. No no no no, I am real, I am real, I am just having a fever dream and for some reason I cannot wake up and there is a giant cockroach and I am scared of cockroaches and then I am able to go to other people's dreams and now I am here", "2. Can we go back to our first conversation, please" };
-        int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
         switch (option) {
             case 1:
                 say("Okay, sounds like a nightmare, you would need a special anteater to defeat your worst nightmares and escape\n");
@@ -199,7 +235,13 @@ public class Friend extends NPC {
     public void talk31() {
         say(getName() + ":" + "If you wanna find these ant eaters then you gotta dig underground, for these special dream consuming ant eaters\n");
         String[] responses = { "1. Okay, should I use my hands?", "2. Can we go back to our first conversation, please" };
-        int option = getResponse(responses);
+        int option = -1;
+        try {
+		    option = getResponse(responses);
+        }
+        catch(Exception e) {
+            option = -1;
+        }
         switch (option) {
             case 1:
                 say("that would be way too long, I could lend you a shovel if you'd like\n");
@@ -227,4 +269,8 @@ public class Friend extends NPC {
                 break;
         }
     }
+    @Override
+    public void fight() {
+		Game.print("you tried fighting your friend but any attacks you make goes through him");
+	}
 }
